@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-28
+
+- Target DeepSeek Harness `0.4.0-rc.1` and React 19. Users of DSH `0.1.0-rc.8` should keep plugin `0.1.1`.
+- Render `infographic` blocks through the native Markdown fence slot, including when the UI displays a generic code label.
+- Keep incomplete source visible while streaming and provide copy controls for invalid input.
+
 ## 0.1.1
 
 - Use the unscoped `dsh-antv-infographic` package and plugin identity.

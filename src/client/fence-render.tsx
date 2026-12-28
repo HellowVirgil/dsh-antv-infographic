@@ -51,7 +51,7 @@ function FenceFallback({ raw, reason }: { raw: string; reason?: string | undefin
           Infographic fence 无法渲染：{reason}
         </div>
       )}
-      <CodeBlock code={`${raw}\n`} lang="infographic" />
+      <CodeBlock copyLabel="复制" copiedLabel="已复制" code={`${raw}\n`} lang="infographic" />
     </div>
   )
 }

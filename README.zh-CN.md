@@ -46,17 +46,17 @@ data
 - AI 流式输出过程中逐步渲染
 - 默认查看模式，可切换为本地编辑模式
 - 支持 SVG、PNG 导出和 DSL 复制
-- 新版 DSH 走 `fence-registry`，旧版自动使用 DOM fallback
+- 通过 DSH 原生 Markdown 接口渲染 `infographic` 代码块
 - AntV 引擎按需加载，不阻塞 DSH 首屏
 - 对模型生成内容限制大小，并拦截可执行标记、危险 URL 和私网资源
 - 附带可选的 `antv-infographic` Skill，提供更完整的模板选择和 DSL 生成指导
 
 ## 安装
 
-直接将已发布的包安装到 DSH profile：
+插件 `0.2.0` 适配 DeepSeek Harness `0.4.0-rc.1` 和 React 19。使用 DSH `0.1.0-rc.8` 时请保留插件 `0.1.1`。
 
 ```bash
-dsh plugin --profile web add dsh-antv-infographic
+dsh plugin --profile web add dsh-antv-infographic@0.2.0
 ```
 
 该命令已经包含 DSH 生成和渲染 `infographic` block 所需的全部能力，不需要额外安装 Skill。
@@ -108,10 +108,8 @@ curl -fsSL https://raw.githubusercontent.com/HellowVirgil/dsh-antv-infographic/m
 浏览器控制台出现下面的日志表示客户端已激活：
 
 ```text
-[dsh-antv-infographic] client active; fence-channel=registry
+[dsh-antv-infographic] native fence slot active
 ```
-
-旧版宿主会显示 `fence-channel=dom`。
 
 ## 工作原理
 
@@ -121,7 +119,7 @@ curl -fsSL https://raw.githubusercontent.com/HellowVirgil/dsh-antv-infographic/m
 2. 浏览器适配器识别 fenced block，并调用 AntV Infographic 渲染。
 3. AntV 主引擎作为独立资源按需从插件自己的 HTTP 路由加载。
 
-DSH 有 fence 注册表时直接注册渲染器；没有时，插件观察对话 DOM，将语言标签为 `infographic` 的代码块替换为同一套渲染组件。
+即使浏览器只显示通用的“代码块”标签，`conversation.chat.markdown.fence` 仍会向渲染器传递原始语言标记和流式状态。
 
 ## 适用边界
 

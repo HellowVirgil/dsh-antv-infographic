@@ -46,17 +46,17 @@ data
 - Progressively renders while the model streams its response
 - Starts in view mode and can switch to local editing mode
 - Exports SVG or PNG and copies the source DSL
-- Uses the DSH `fence-registry` when available, with a DOM fallback for older hosts
+- Renders `infographic` blocks through the native DSH Markdown fence slot
 - Lazy-loads the AntV engine without blocking the initial DSH page load
 - Limits model-generated source size and blocks executable markup, dangerous URLs, and private-network resources
 - Includes an optional `antv-infographic` Skill with richer template-selection and DSL-generation guidance
 
 ## Installation
 
-Install the published package directly into a DSH profile:
+Version `0.2.0` targets DeepSeek Harness `0.4.0-rc.1` and React 19. For DSH `0.1.0-rc.8`, keep plugin `0.1.1`.
 
 ```bash
-dsh plugin --profile web add dsh-antv-infographic
+dsh plugin --profile web add dsh-antv-infographic@0.2.0
 ```
 
 This command installs everything required for DSH to generate and render `infographic` blocks. A separate Skill installation is not required.
@@ -108,10 +108,8 @@ Use infographic to create a roadmap from product research to scaled launch.
 The following browser console message confirms that the client is active:
 
 ```text
-[dsh-antv-infographic] client active; fence-channel=registry
+[dsh-antv-infographic] native fence slot active
 ```
-
-Older hosts display `fence-channel=dom` instead.
 
 ## How it works
 
@@ -121,7 +119,7 @@ The plugin has three parts:
 2. The browser adapter recognizes fenced blocks and renders them with AntV Infographic.
 3. The main AntV engine is served as a separate resource and loaded on demand from the plugin's HTTP route.
 
-When DSH provides a fence registry, the plugin registers a renderer directly. Otherwise, it observes the conversation DOM and replaces `infographic` code blocks with the same rendering component.
+The `conversation.chat.markdown.fence` slot supplies the original language and streaming state, even when the browser displays a generic code label.
 
 ## Scope
 

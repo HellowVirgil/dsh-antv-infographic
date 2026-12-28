@@ -11,6 +11,7 @@ const ID = 'dsh-antv-infographic'
 const EXTERNALS = [
   'react',
   'react/jsx-runtime',
+  'react-dom',
   'react-dom/client',
   '@deepseek-ai/cordis',
   '@deepseek-ai/dsh-client-ui-primitives',
