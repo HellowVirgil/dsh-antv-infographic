@@ -1,0 +1,49 @@
+src/client/index.tsx
+  s_1b5c7cbd00fd41::t_5aed546a2a3865 1,3-4,8,13-17,20-26,29-35
+tests/fence-render.spec.tsx
+  s_1b5c7cbd00fd41::t_d011ebeefa14ed 4-8,13,42-61
+  s_1b5c7cbd00fd41::t_5bf0540bdb57f7 62
+package.json
+  s_1b5c7cbd00fd41::t_c0dbf1d193dc06 3,53,56-60,63-77,81-82,84
+tests/plugin.spec.ts
+  s_1b5c7cbd00fd41::t_b38a179bcff67e 2-3,10-11
+CHANGELOG.md
+  s_1b5c7cbd00fd41::t_0e418f71c9fe44 3-8
+src/client/fence-render.tsx
+  s_1b5c7cbd00fd41::t_0529162ea283b0 54
+tsdown.config.ts
+  s_1b5c7cbd00fd41::t_be41efc4d5dd5e 14
+README.md
+  s_1b5c7cbd00fd41::t_c5cbe0384939c2 49,56,59,111,122
+README.zh-CN.md
+  s_1b5c7cbd00fd41::t_f244cebeed2be8 49,56,59,111,122
+pnpm-lock.yaml
+  s_1b5c7cbd00fd41::t_06e022040afe18 15-16,19-20,22-26,28-29,31-59,61-62,68,73-74,76-77,82-83,95,163-164,167-168,175-176,178-179,181,183-184,186,188-189,191-270,272-287,289-290,292,294-300,466,515,522,529,536,543,550,607,613,619,625,631,637,643,649,655,661,667,673,679,748-749,751,753-754,809,815,821,827,833,839,875,881,887,893,899,905,1510-1511,1513,1518-1519,1579-1580,1831-1832,1923,1925,1928,1930,1932,1934,1936,1938,1940,1942,1944-1952,1954,1956-2060,2287,2291-2292,2294-2295,2312,2314,2316,3040,3042-3043,3047,3141,3265,3374
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "ba900e655e636594ffaea62b19cbb6ce32689357",
+  "prompts": {},
+  "sessions": {
+    "s_1b5c7cbd00fd41": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bb31-0a81-7b72-aafd-54f60b4833eb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "HellowVirgil <5857931+HellowVirgil@users.noreply.github.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0529162ea283b0": 4,
+    "t_0e418f71c9fe44": 4,
+    "t_5aed546a2a3865": 4,
+    "t_b38a179bcff67e": 4,
+    "t_be41efc4d5dd5e": 4,
+    "t_c0dbf1d193dc06": 4,
+    "t_c5cbe0384939c2": 4,
+    "t_d011ebeefa14ed": 4,
+    "t_f244cebeed2be8": 4
+  }
+}
